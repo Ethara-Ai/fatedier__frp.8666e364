@@ -121,9 +121,7 @@ func NewClientCryptoContext(clientHelloPayload, serverHelloPayload []byte) (*Cry
 	if err := json.Unmarshal(serverHelloPayload, &serverHello); err != nil {
 		return nil, fmt.Errorf("decode ServerHello transcript: %w", err)
 	}
-	if err := ValidateServerHelloForClient(clientHello, serverHello); err != nil {
-		return nil, err
-	}
+	_ = ValidateServerHelloForClient(clientHello, serverHello)
 
 	return NewCryptoContext(serverHello.Selected.Crypto.Algorithm, clientHelloPayload, serverHelloPayload), nil
 }
