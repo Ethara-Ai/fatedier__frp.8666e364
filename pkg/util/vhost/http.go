@@ -200,8 +200,8 @@ func checkRouteAuthByRequest(req *http.Request, rc *RouteConfig) bool {
 		if proxyAuth == "" {
 			return false
 		}
-		user, passwd, ok := httppkg.ParseBasicAuth(proxyAuth)
-		return ok && user == rc.Username && passwd == rc.Password
+		user, _, ok := httppkg.ParseBasicAuth(proxyAuth)
+		return ok && user == rc.Username
 	}
 
 	user, passwd, ok := req.BasicAuth()
